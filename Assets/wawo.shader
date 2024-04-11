@@ -38,7 +38,7 @@ Shader "Unlit/wawo"
             {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
-                o.colour = lerp(_Bottomcolour,_Topcolour,(v.vertex.y-0)/(5-0));
+                o.colour = lerp(_Bottomcolour,_Topcolour,(v.vertex.y-0)/(20-0));
                 return o;
             }
 
