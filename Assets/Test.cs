@@ -129,9 +129,9 @@ public class Test : MonoBehaviour
         for(int i = 0; i < xlength; i++){
             for(int j = 0; j<ylength; j++){
                 //Debug.Log(p1.GetValue(i,0,j));
-                float ycoord = GetNoiseValue(0,i,j);
+                float ycoord = GetNoiseValue(3,i,j);
                 //GameObject cube = Instantiate(basic,new Vector3(i,ycoord,j),Quaternion.identity);
-                float height = Map(0,5,-1,1,ycoord);
+                float height = Map(0,4,-1,1,ycoord);
                 vertices[xlength*i+j] = new Vector3(i,height,j);
                 uvs[xlength*i+j] = new Vector2(i / (float)xlength, j / (float)ylength);
                 colors[xlength*i+j] = Color32.Lerp(Color.black, Color.green, ycoord);
