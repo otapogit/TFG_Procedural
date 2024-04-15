@@ -9,6 +9,8 @@ public class TerrainGenerator : MonoBehaviour
     public int xlength,ylength;
     public int seed;
     public Material source;
+    public int SelectedOption;
+
 
     private float max;
     private Perlin p1,p2,p3;
@@ -22,6 +24,17 @@ public class TerrainGenerator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        initVariables();
+
+        initPerlin1();
+        initPerlin2();
+        initPerlin3();
+
+        GenerateTerrain(SelectedOption);
+    }
+
+
+    void initVariables(){
         _mesh = new Mesh{
             name = "Generated Mesh"
         };
@@ -30,19 +43,8 @@ public class TerrainGenerator : MonoBehaviour
         triangles = new int[(xlength-1)*(ylength-1)*6];
         colors = new Color32[xlength*ylength];
 
-
-        initPerlin1();
-        initPerlin2();
-        initPerlin3();
-
-        GenerateTerrain(0);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
 #region MeshMethods
     void CreateIndices(int xlong, int ylong){
@@ -105,7 +107,7 @@ public class TerrainGenerator : MonoBehaviour
                 val = (float)p3.GetValue(x,0,y);
                 break;
             default:
-                val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y);
+                val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * 0.55f + 0.45f * (float)p3.GetValue(x,0,y);
                 break;
         }
         return val;
@@ -122,7 +124,7 @@ public class TerrainGenerator : MonoBehaviour
                 vertices[xlength*i+j] = new Vector3(i,height,j);
                 uvs[xlength*i+j] = new Vector2(i / (float)xlength, j / (float)ylength);
                 colors[xlength*i+j] = Color32.Lerp(Color.black, Color.green, ycoord);
-                max = Mathf.Max(ycoord,max);
+                max = Mathf.Max(height,max);
                 //changeColor(cube,ycoord,1.5f,1f,.5f);
             }
         }
