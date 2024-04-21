@@ -209,8 +209,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.012039311, y: -0.963482, z: 0.26386282, w: 0.04397762}
-  m_LocalPosition: {x: 49.277885, y: 43.974823, z: 128.75475}
+  m_LocalRotation: {x: -0.31889594, y: 0.6158369, z: -0.29977256, w: -0.6551234}
+  m_LocalPosition: {x: 108.385666, y: 69.91524, z: 54.874233}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -438,8 +438,6 @@ GameObject:
   - component: {fileID: 1534944505}
   - component: {fileID: 1534944504}
   - component: {fileID: 1534944503}
-  - component: {fileID: 1534944502}
-  - component: {fileID: 1534944506}
   - component: {fileID: 1534944507}
   m_Layer: 0
   m_Name: Terrain Generator
@@ -448,18 +446,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1534944502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1534944501}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a3bb8e03d2d10f43bd1762603718d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!23 &1534944503
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -525,24 +511,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1534944506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1534944501}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70e38d092920f0541a08be71a3d9bb52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  basic: {fileID: 0}
-  xlength: 200
-  ylength: 200
-  seed: 25869162
-  source: {fileID: 2100000, guid: ab7fa18c25ecc694a806aebfcaca3147, type: 2}
-  parent: {fileID: 0}
 --- !u!114 &1534944507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,7 +525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   xlength: 100
   ylength: 100
-  seed: 12345
+  seed: 111
   source: {fileID: 2100000, guid: ab7fa18c25ecc694a806aebfcaca3147, type: 2}
   SelectedOption: 0
 --- !u!1660057539 &9223372036854775807

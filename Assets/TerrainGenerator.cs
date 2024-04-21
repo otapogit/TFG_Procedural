@@ -107,7 +107,7 @@ public class TerrainGenerator : MonoBehaviour
                 val = (float)p3.GetValue(x,0,y);
                 break;
             default:
-                val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * 0.55f + 0.45f * (float)p3.GetValue(x,0,y);
+                val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * 0.75f + 0.25f * (float)p3.GetValue(x,0,y);
                 break;
         }
         return val;
