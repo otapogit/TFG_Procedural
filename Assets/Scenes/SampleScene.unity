@@ -523,11 +523,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b69b4b68ae56f3f40aa848208dc67741, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  xlength: 100
-  ylength: 100
-  seed: 111
-  source: {fileID: 2100000, guid: ab7fa18c25ecc694a806aebfcaca3147, type: 2}
   SelectedOption: 0
+  t_settings: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

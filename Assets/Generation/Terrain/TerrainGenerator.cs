@@ -6,12 +6,21 @@ using LibNoise.Generator;
 public class TerrainGenerator : MonoBehaviour
 {
 
-    public int xlength,ylength;
-    public int seed;
-    public Material source;
-    public int SelectedOption;
+    public enum TerrainType{
+        Combined,
+        Noise1,
+        Noise2,
+        Noise3
+    }
 
 
+    
+    public TerrainType SelectedOption;
+    public TerrainSettings t_settings;
+
+    private Material source;
+    private int xlength,ylength;
+    private int seed;
     private float max;
     private Perlin p1,p2,p3;
     private Mesh _mesh;
@@ -24,15 +33,23 @@ public class TerrainGenerator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        getSettings(t_settings);
+
         initVariables();
 
         initPerlin1();
         initPerlin2();
         initPerlin3();
 
-        GenerateTerrain(SelectedOption);
+        GenerateTerrain((int)SelectedOption);
     }
 
+    void getSettings(TerrainSettings settings){
+        xlength = settings.xlength;
+        ylength = settings.ylength;
+        seed = settings.seed;
+        source = settings.sourceMaterial;
+    }
 
     void initVariables(){
         _mesh = new Mesh{
