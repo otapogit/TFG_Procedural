@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BuildingSettings
   m_EditorClassIdentifier: 
   buildingSize: {x: 4, y: 3}
+  NumberofLevels: 4
   wStrategy: {fileID: 11400000, guid: 4c4d478a89cc0c04f8a81723d2847626, type: 2}
   roofStrategy: {fileID: 11400000, guid: 53b49bbae9168804284a6fcab1478340, type: 2}
   levelStrategy: {fileID: 11400000, guid: 3883fc23f7f5a964f9600f319fab9146, type: 2}

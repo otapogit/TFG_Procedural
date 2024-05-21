@@ -5,6 +5,7 @@ using UnityEngine;
 public class BuildingSettings : ScriptableObject {
     public Vector2Int buildingSize;
     public Vector2Int Size { get { return buildingSize; } }
+    public int NumberofLevels;
     public WallStrategy wStrategy;
     public RoofStrategy roofStrategy;
     public LevelStrategy levelStrategy;
