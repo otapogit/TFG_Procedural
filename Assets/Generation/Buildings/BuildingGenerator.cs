@@ -8,30 +8,48 @@ public static class BuildingGenerator
         return new Building(settings.Size.x,settings.Size.y,GenerateWings(settings));
     }
     static Wing[] GenerateWings(BuildingSettings settings){
-        return new Wing[]{GenerateWing(settings, new RectInt(0,0,settings.Size.x,settings.Size.y),1) };
+        return new Wing[]{GenerateWing(settings, new RectInt(0,0,settings.Size.x,settings.Size.y),2) };
     }
     static Wing GenerateWing(BuildingSettings settings, RectInt bounds, int numberLevels){
         return new Wing(
             bounds,
             GenerateLevels(settings, bounds, numberLevels),
-            GenerateRoof(settings, bounds)
+            settings.roofStrategy != null ? 
+                settings.roofStrategy.GenerateRoof(settings,bounds):
+                ((RoofStrategy)ScriptableObject.CreateInstance<DefaultRoofStrategy>()).GenerateRoof(settings,bounds)
         );
     }
-    static Wall[] GenerateWalls(BuildingSettings settings, RectInt bounds, int numberLevels){
-        return new Wall[(bounds.size.x+bounds.size.y)*2];
-    }
-    static Roof GenerateRoof(BuildingSettings settings, RectInt bounds){
-        return new Roof((RoofType) 1);
-    }
-    static Floor GenerateFloor(BuildingSettings settings, RectInt bounds, int numberLevels){
+
+    public static Floor GenerateFloor(){
         return new Floor();
     }
     static Level[] GenerateLevels(BuildingSettings settings, RectInt bounds, int numberLevels){
-        return new Level[]{GenerateLevel(settings, bounds, 1)};
-    }
-    static Level GenerateLevel(BuildingSettings settings, RectInt bounds, int Level){
-        return new Level(0, GenerateWalls(settings, bounds, Level), GenerateFloor(settings, bounds, Level));
+        Level[] levs = new Level[numberLevels];
+        for(int i = 1; i <= numberLevels; i++) {
+            if(settings.levelStrategy != null) 
+                levs[i-1] = settings.levelStrategy.GenerateLevel(settings,bounds, i);
+            else
+                levs[i-1] = ((LevelStrategy)ScriptableObject.CreateInstance<DefaultLevelStrategy>()).GenerateLevel(settings,bounds, i);
+        }
+        return levs;
     }
 
+    #region OLD
+    /*
+    static Level GenerateLevel(BuildingSettings settings, RectInt bounds, int Level){
+        return new Level(0, 
+                settings.wStrategy != null ? 
+                settings.wStrategy.GenerateWalls(bounds, Level):
+                ((WallStrategy)ScriptableObject.CreateInstance<DefaultWallStrategy>()).GenerateWalls(bounds,Level), 
+                GenerateFloor());
+    }
+    */
+        //static Wall[] GenerateWalls(BuildingSettings settings, RectInt bounds, int numberLevels){
+    //    return new Wall[(bounds.size.x+bounds.size.y)*2];
+    //}
+    //static Roof GenerateRoof(BuildingSettings settings, RectInt bounds){
+    //    return new Roof((RoofType) 1);
+    //}
+    #endregion
 }
 

@@ -12,6 +12,7 @@ public class BuildingRenderer : MonoBehaviour
 
      float intervalWalls = .42f;
      float intervalRoof = .8f;
+     float intervalVertical = .33f;
 
     public void Render(Building bldg)
     {
@@ -45,28 +46,31 @@ public class BuildingRenderer : MonoBehaviour
 
                 //south wall
                 if (y == wing.Bounds.min.y) {
-                    //Transform wall = wallPrefab[(int)level.Walls[x - wing.Bounds.min.x]];
-                    Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)];
+                    Transform wall = wallPrefab[(int)level.Walls[x - wing.Bounds.min.x]];
+                    //Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)];
                     PlaceSouthWall(x, y, level.Height, levelFolder, wall);
                 }
 
                 //east wall
                 if (x == wing.Bounds.min.x + wing.Bounds.size.x - 1) {
-                    Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)];
+                    Transform wall = wallPrefab[(int)level.Walls[wing.Bounds.size.x + y - wing.Bounds.min.y]];
+                    //Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)];
                     PlaceEastWall(x, y, level.Height, levelFolder, wall);
                 }
 
                 //north wall
                 if (y == wing.Bounds.min.y + wing.Bounds.size.y - 1)
                 {
-                    Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)];
+                    Transform wall = wallPrefab[(int)level.Walls[wing.Bounds.size.x * 2 + wing.Bounds.size.y - (x - wing.Bounds.min.x + 1)]];
+                    //Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)];
                     PlaceNorthWall(x, y, level.Height, levelFolder, wall);
                 }
 
                 //west wall
                 if (x == wing.Bounds.min.x)
                 {
-                    Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)  ];
+                    Transform wall = wallPrefab[(int)level.Walls[(wing.Bounds.size.x + wing.Bounds.size.y) * 2 - (y - wing.Bounds.min.y + 1)]];
+                    //Transform wall = wallPrefab[(int)UnityEngine.Random.Range(0,6)  ];
                     PlaceWestWall(x, y, level.Height, levelFolder, wall);
                 }
 
@@ -77,7 +81,7 @@ public class BuildingRenderer : MonoBehaviour
 
     private void PlaceFloor(int x, int y, int level, Transform levelFolder)
     {
-        Transform f = Instantiate(floorPrefab, levelFolder.TransformPoint(new Vector3(x * +intervalRoof, 0f + level * 2.5f, y * +intervalRoof)), Quaternion.identity);
+        Transform f = Instantiate(floorPrefab, levelFolder.TransformPoint(new Vector3(x * +intervalRoof, 0f + level * intervalVertical, y * +intervalRoof)), Quaternion.identity);
         f.SetParent(levelFolder);
     }
 
@@ -88,7 +92,7 @@ public class BuildingRenderer : MonoBehaviour
             levelFolder.TransformPoint(
                 new Vector3(
                     x * +intervalRoof,
-                    level * .03f + 0.01f,
+                    level * intervalVertical + 0.01f,
                     -intervalWalls
                     )
                 ),
@@ -103,7 +107,7 @@ public class BuildingRenderer : MonoBehaviour
             levelFolder.TransformPoint(
                 new Vector3(
                     x * +intervalRoof + intervalWalls,
-                    level * 2.5f + 0.01f,
+                    level * intervalVertical + 0.01f,
                     y * +intervalRoof
                     )
                 ),
@@ -118,7 +122,7 @@ public class BuildingRenderer : MonoBehaviour
             levelFolder.TransformPoint(
                 new Vector3(
                     x * +intervalRoof,
-                    level * 2.5f + 0.01f,
+                    level * intervalVertical + 0.01f,
                     y * +intervalRoof + intervalWalls
                     )
                 ),
@@ -133,7 +137,7 @@ public class BuildingRenderer : MonoBehaviour
             levelFolder.TransformPoint(
                 new Vector3(
                     -intervalWalls,
-                    level * 2.5f + 0.01f,
+                    level * intervalVertical + 0.01f,
                     y * +intervalRoof
                     )
                 ),
@@ -160,7 +164,7 @@ public class BuildingRenderer : MonoBehaviour
             wingFolder.TransformPoint(
                 new Vector3(
                         x * +intervalRoof ,
-                        level * .03f,
+                        level * intervalVertical,
                         y * +intervalRoof 
                     )
                 ),
