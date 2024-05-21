@@ -1177,6 +1177,7 @@ MonoBehaviour:
   t_settings: {fileID: 11400000, guid: 30abe5fbc14ceb94db2d8f3bbb562d1e, type: 2}
   Generate: 0
   mapMax: 20
+  opAlpha: 0.5
 --- !u!114 &1534944508
 MonoBehaviour:
   m_ObjectHideFlags: 0

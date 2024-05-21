@@ -21,6 +21,7 @@ public class TerrainGenerator : MonoBehaviour
     public TerrainSettings t_settings;
     public bool Generate;
     public float mapMax;
+    public float opAlpha;
 
     private Material source;
     private int xlength,ylength;
@@ -140,7 +141,7 @@ public class TerrainGenerator : MonoBehaviour
                 val = (float)p3.GetValue(x,0,y);
                 break;
             default:
-                val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * 0.75f + 0.25f * (float)p3.GetValue(x,0,y);
+                val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * opAlpha + (1f-opAlpha) * (float)p3.GetValue(x,0,y);
                 break;
         }
         return val;

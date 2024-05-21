@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a822ff02f41a0164da7425da4ccb39f6, type: 3}
   m_Name: DefTerrainSettings
   m_EditorClassIdentifier: 
-  xlength: 100
-  ylength: 100
+  xlength: 200
+  ylength: 200
   seed: 69420
   sourceMaterial: {fileID: 2100000, guid: ab7fa18c25ecc694a806aebfcaca3147, type: 2}
