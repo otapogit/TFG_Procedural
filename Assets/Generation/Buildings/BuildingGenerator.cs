@@ -10,7 +10,11 @@ public static class BuildingGenerator
     static Wing[] GenerateWings(BuildingSettings settings){
         Wing[] wongs = new Wing[settings.NumberofWings];
         for(int i = 0; i < settings.NumberofWings; i++) {
-            wongs[i] = GenerateWing(settings, new RectInt(0,0,settings.Size.x,settings.Size.y),settings.NumberofLevels);
+            //Equally asigning wing space
+            wongs[i] = GenerateWing(settings, 
+                new RectInt(i/settings.NumberofWings*settings.Size.x,i/settings.NumberofWings*settings.Size.y,
+                    (i+1)/settings.NumberofWings*settings.Size.x,(i+1)/settings.NumberofWings*settings.Size.y),
+                settings.NumberofLevels);
         }
         return wongs;
     }
