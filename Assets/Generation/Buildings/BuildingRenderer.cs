@@ -10,7 +10,8 @@ public class BuildingRenderer : MonoBehaviour
     public Transform[] roofPrefab;
     Transform bldgFolder;
 
-    public float intervalWalls = .42f;
+     float intervalWalls = .42f;
+     float intervalRoof = .8f;
 
     public void Render(Building bldg)
     {
@@ -76,7 +77,7 @@ public class BuildingRenderer : MonoBehaviour
 
     private void PlaceFloor(int x, int y, int level, Transform levelFolder)
     {
-        Transform f = Instantiate(floorPrefab, levelFolder.TransformPoint(new Vector3(x * -3f, 0f + level * 2.5f, y * -3f)), Quaternion.identity);
+        Transform f = Instantiate(floorPrefab, levelFolder.TransformPoint(new Vector3(x * +intervalRoof, 0f + level * 2.5f, y * +intervalRoof)), Quaternion.identity);
         f.SetParent(levelFolder);
     }
 
@@ -86,9 +87,9 @@ public class BuildingRenderer : MonoBehaviour
             wall, 
             levelFolder.TransformPoint(
                 new Vector3(
-                    x * -1f,
+                    x * +intervalRoof,
                     level * .03f + 0.01f,
-                    y * -1f - intervalWalls
+                    -intervalWalls
                     )
                 ),
             Quaternion.Euler(0, 0, 0));
@@ -101,9 +102,9 @@ public class BuildingRenderer : MonoBehaviour
             wall,
             levelFolder.TransformPoint(
                 new Vector3(
-                    x * -1f + intervalWalls,
+                    x * +intervalRoof + intervalWalls,
                     level * 2.5f + 0.01f,
-                    y * -1f
+                    y * +intervalRoof
                     )
                 ),
             Quaternion.Euler(0, 90, 0));
@@ -116,9 +117,9 @@ public class BuildingRenderer : MonoBehaviour
             wall,
             levelFolder.TransformPoint(
                 new Vector3(
-                    x * -1f,
+                    x * +intervalRoof,
                     level * 2.5f + 0.01f,
-                    y * -1f + intervalWalls
+                    y * +intervalRoof + intervalWalls
                     )
                 ),
             Quaternion.Euler(0, 0, 0));
@@ -131,9 +132,9 @@ public class BuildingRenderer : MonoBehaviour
             wall,
             levelFolder.TransformPoint(
                 new Vector3(
-                    x * -1f - intervalWalls,
+                    -intervalWalls,
                     level * 2.5f + 0.01f,
-                    y * -1f
+                    y * +intervalRoof
                     )
                 ),
             Quaternion.Euler(0, 90, 0));
@@ -158,9 +159,9 @@ public class BuildingRenderer : MonoBehaviour
             roofPrefab[(int)type],
             wingFolder.TransformPoint(
                 new Vector3(
-                        x * -1f ,
+                        x * +intervalRoof ,
                         level * .03f,
-                        y * -1f 
+                        y * +intervalRoof 
                     )
                 ),
             Quaternion.Euler(0f,rotationOffset[UnityEngine.Random.Range(0,4)], 0f)
