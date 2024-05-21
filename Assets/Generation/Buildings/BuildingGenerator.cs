@@ -8,7 +8,11 @@ public static class BuildingGenerator
         return new Building(settings.Size.x,settings.Size.y,GenerateWings(settings));
     }
     static Wing[] GenerateWings(BuildingSettings settings){
-        return new Wing[]{GenerateWing(settings, new RectInt(0,0,settings.Size.x,settings.Size.y),settings.NumberofLevels) };
+        Wing[] wongs = new Wing[settings.NumberofWings];
+        for(int i = 0; i < settings.NumberofWings; i++) {
+            wongs[i] = GenerateWing(settings, new RectInt(0,0,settings.Size.x,settings.Size.y),settings.NumberofLevels);
+        }
+        return wongs;
     }
     static Wing GenerateWing(BuildingSettings settings, RectInt bounds, int numberLevels){
         return new Wing(
