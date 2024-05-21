@@ -17,6 +17,7 @@ public class TerrainGenerator : MonoBehaviour
     
     public TerrainType SelectedOption;
     public TerrainSettings t_settings;
+    public float mapMax;
 
     private Material source;
     private int xlength,ylength;
@@ -33,15 +34,19 @@ public class TerrainGenerator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        getSettings(t_settings);
+        initNoises();
+
+        generateNew(t_settings,SelectedOption);
+    }
+
+    public void generateNew(TerrainSettings sett, TerrainType SelectedOpt){
+        
+        getSettings(sett);
 
         initVariables();
 
-        initPerlin1();
-        initPerlin2();
-        initPerlin3();
+        GenerateTerrain((int)SelectedOpt);
 
-        GenerateTerrain((int)SelectedOption);
     }
 
     void getSettings(TerrainSettings settings){
@@ -49,6 +54,12 @@ public class TerrainGenerator : MonoBehaviour
         ylength = settings.ylength;
         seed = settings.seed;
         source = settings.sourceMaterial;
+    }
+
+    void initNoises(){
+        initPerlin1();
+        initPerlin2();
+        initPerlin3();
     }
 
     void initVariables(){
@@ -137,7 +148,7 @@ public class TerrainGenerator : MonoBehaviour
                 //Debug.Log(p1.GetValue(i,0,j));
                 float ycoord = GetNoiseValue(option,i,j);
                 //GameObject cube = Instantiate(basic,new Vector3(i,ycoord,j),Quaternion.identity);
-                float height = Map(0,20,-1,1,ycoord);
+                float height = Map(0,mapMax,-1,1,ycoord);
                 vertices[xlength*i+j] = new Vector3(i,height,j);
                 uvs[xlength*i+j] = new Vector2(i / (float)xlength, j / (float)ylength);
                 colors[xlength*i+j] = Color32.Lerp(Color.black, Color.green, ycoord);
