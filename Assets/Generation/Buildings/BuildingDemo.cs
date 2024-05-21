@@ -9,7 +9,7 @@ public class BuildingDemo : MonoBehaviour
     {
         Building s = BuildingGenerator.Generate();
         GetComponent<BuildingRenderer>().Render(s);
-        Debug.Log(s);
+        //Debug.Log(s);
     }
 
 }

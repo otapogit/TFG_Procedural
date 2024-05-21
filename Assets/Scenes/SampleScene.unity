@@ -524,6 +524,7 @@ GameObject:
   m_Component:
   - component: {fileID: 471429375}
   - component: {fileID: 471429374}
+  - component: {fileID: 471429376}
   m_Layer: 0
   m_Name: Building Generator
   m_TagString: Untagged
@@ -558,6 +559,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &471429376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471429373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d52cbf5502ae08439d70cf4f3d96761, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floorPrefab: {fileID: 4607572532766140, guid: 0573ab315a040414d8d264b62551fce0,
+    type: 3}
+  wallPrefab:
+  - {fileID: 4774652072035690, guid: f6d52b00702899a4c97ce9a8742bb6e6, type: 3}
+  - {fileID: 4331234734489258, guid: 2c3a6f9c6bf1a8e44b91243713703eb3, type: 3}
+  - {fileID: 4012017565892424, guid: c0e69e27cfd3d6e41b5c864221e11530, type: 3}
+  - {fileID: 4477567749286086, guid: 258e5c9d39cbb8d4397633bd69d5410c, type: 3}
+  - {fileID: 4380008119590040, guid: aa8fe0e52de77b04a9024bc65ee68e6b, type: 3}
+  - {fileID: 4222457843449294, guid: 1876acf1acd2d6c4786ac5c27b6d5382, type: 3}
+  - {fileID: 4145092316542828, guid: 449c4059d8f4bf849a4b404614377647, type: 3}
+  - {fileID: 4300806633890268, guid: b3ac32377b55790499ee46dce188cbb7, type: 3}
+  - {fileID: 4394509095397554, guid: 9a17986a12df1db4d85d4fa913a2a548, type: 3}
+  - {fileID: 4934147355100756, guid: c4914e02ef3b32a44b41b38721f298da, type: 3}
+  roofPrefab:
+  - {fileID: 4045607981130256, guid: e07ea6dd1bc87e34abedcc6dd1a69feb, type: 3}
+  - {fileID: 4877676369748484, guid: b9a98641398cc11419faf5295e00fb93, type: 3}
+  intervalWalls: 0.42
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
