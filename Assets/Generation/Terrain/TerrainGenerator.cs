@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using LibNoise.Generator;
+using TMPro;
+using UnityEngine.UI;
 
 public class TerrainGenerator : MonoBehaviour
 {
@@ -17,11 +19,12 @@ public class TerrainGenerator : MonoBehaviour
     
     public TerrainType SelectedOption;
     public TerrainSettings t_settings;
+    public bool Generate;
     public float mapMax;
 
     private Material source;
     private int xlength,ylength;
-    private int seed;
+    protected int seed;
     private float max;
     private Perlin p1,p2,p3;
     private Mesh _mesh;
@@ -34,9 +37,10 @@ public class TerrainGenerator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        initNoises();
+        seed = t_settings.seed;
+        if(Generate)
+            generateNew(t_settings,SelectedOption);
 
-        generateNew(t_settings,SelectedOption);
     }
 
     public void generateNew(TerrainSettings sett, TerrainType SelectedOpt){
@@ -44,15 +48,16 @@ public class TerrainGenerator : MonoBehaviour
         getSettings(sett);
 
         initVariables();
+        initNoises();
 
         GenerateTerrain((int)SelectedOpt);
 
     }
 
+
     void getSettings(TerrainSettings settings){
         xlength = settings.xlength;
         ylength = settings.ylength;
-        seed = settings.seed;
         source = settings.sourceMaterial;
     }
 
@@ -163,6 +168,13 @@ public class TerrainGenerator : MonoBehaviour
         AttachMaterial(source);
 
         Debug.Log(max);
+    }
+
+    public void setSeed(int s){
+        seed = s;
+    }
+    public int getSeed(){
+        return seed;
     }
 
 
