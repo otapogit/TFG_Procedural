@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(BuildingRenderer))]
 public class BuildingDemo : MonoBehaviour
 {
     public BuildingSettings settings;

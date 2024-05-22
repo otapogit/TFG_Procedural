@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(BuildingTerrainGenerator))]
 public class CompleteDemo : MonoBehaviour
 {
     public BuildingSettings bldSettings;

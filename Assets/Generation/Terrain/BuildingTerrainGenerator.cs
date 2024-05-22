@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using LibNoise.Generator;
 
+
+[RequireComponent(typeof(MeshFilter),typeof(MeshRenderer),typeof(BuildingRenderer))]
 public class BuildingTerrainGenerator : TerrainGenerator
 {
 
@@ -48,9 +50,10 @@ public class BuildingTerrainGenerator : TerrainGenerator
 
     void destroyBuildings(){
         for(int i = 0; i < bList.Count; i++) {
-            Destroy(bList[0]);
+            Destroy(bList[0].gameObject);
             bList.RemoveAt(0);
         }
+        bList = new List<Transform>();
     }
 
 #region buildings
@@ -73,7 +76,7 @@ public class BuildingTerrainGenerator : TerrainGenerator
                 if(build > cutoffBuilding){
                     b = BuildingGenerator.Generate(settings);
                     t = GetComponent<BuildingRenderer>().Render(b);
-                    t.position = new Vector3(i,height-.25f,j);
+                    t.position = new Vector3(i,height-.1f,j);
                     // 0,84/1 = 1/x -> x = 1,19
                     t.localScale = new Vector3(1.19f,1.19f,1.19f);
                     bList.Add(t);
