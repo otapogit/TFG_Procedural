@@ -13,10 +13,12 @@ public static class BuildingGenerator
         int wingNum = settings.NumberofWings;
         Wing[] wongs = new Wing[wingNum];
         int sizeX = settings.Size.x;
-        int sizeY = settings.Size.y;
+        int sizeY ;
         //RectInt works as rectInt(xMin,yMin,Width,Height)
         //ALL of this for dividing building in wings of EQUAL size
         for(int i = 0; i < wingNum; i++) {
+            //Different lengths of wings because i can
+            sizeY = Random.Range(1,settings.Size.y+1);
             //Equally asigning wing space
             if(settings.wingStrategy != null){
             wongs[i] = settings.wingStrategy.GenerateWing(settings, 

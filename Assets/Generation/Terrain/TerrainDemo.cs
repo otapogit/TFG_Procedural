@@ -14,23 +14,19 @@ public class TerrainDemo : MonoBehaviour
     private void Awake() {
         GetComponent<TerrainGenerator>().SelectedOption = SelectedOption;
         GetComponent<TerrainGenerator>().t_settings = t_settings;
-    }
-    void Start()
-    {
         if(inputSeed != null)
             inputSeed.onEndEdit.AddListener(InputListener);
-        GetComponent<TerrainGenerator>().generateNew(t_settings,SelectedOption);  
     }
 
+
+    void generateNew(){
+        GetComponent<TerrainGenerator>().generateNew(t_settings,SelectedOption); 
+    }
 
     void InputListener(string arg0){
         Debug.Log("Listened");
         GetComponent<TerrainGenerator>().setSeed(int.Parse(arg0));
-        GetComponent<TerrainGenerator>().generateNew(t_settings,SelectedOption);  
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Random.seed = int.Parse(arg0);
+        generateNew();  
     }
 }

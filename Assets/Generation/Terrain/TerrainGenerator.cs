@@ -12,7 +12,8 @@ public class TerrainGenerator : MonoBehaviour
         Combined,
         Noise1,
         Noise2,
-        Noise3
+        Noise3,
+        BuildingNoise
     }
 
 
@@ -27,7 +28,7 @@ public class TerrainGenerator : MonoBehaviour
     private int xlength,ylength;
     protected int seed;
     private float max;
-    private Perlin p1,p2,p3;
+    private Perlin p1,p2,p3,buildingp;
     private Mesh _mesh;
     private Vector3[] vertices;
     private Color32[] colors;
@@ -66,6 +67,7 @@ public class TerrainGenerator : MonoBehaviour
         initPerlin1();
         initPerlin2();
         initPerlin3();
+        initBuildingPerlin();
     }
 
     void initVariables(){
@@ -140,6 +142,9 @@ public class TerrainGenerator : MonoBehaviour
             case 3:
                 val = (float)p3.GetValue(x,0,y);
                 break;
+            case 4:
+                val = (float)buildingp.GetValue(x,0,y);
+                break;
             default:
                 val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * opAlpha + (1f-opAlpha) * (float)p3.GetValue(x,0,y);
                 break;
@@ -151,7 +156,6 @@ public class TerrainGenerator : MonoBehaviour
         _mesh.Clear();
         for(int i = 0; i < xlength; i++){
             for(int j = 0; j<ylength; j++){
-                //Debug.Log(p1.GetValue(i,0,j));
                 float ycoord = GetNoiseValue(option,i,j);
                 //GameObject cube = Instantiate(basic,new Vector3(i,ycoord,j),Quaternion.identity);
                 float height = Map(0,mapMax,-1,1,ycoord);
@@ -204,6 +208,14 @@ public class TerrainGenerator : MonoBehaviour
         p3.OctaveCount = 5;
         p3.Persistence = .5f;
         p3.Seed = this.seed;
+    }
+    void initBuildingPerlin(){
+        buildingp = new Perlin();
+        buildingp.Frequency = .14f;
+        buildingp.Lacunarity = 2;
+        buildingp.OctaveCount = 3;
+        buildingp.Persistence = .3f;
+        buildingp.Seed = this.seed;
     }
 
 #endregion
