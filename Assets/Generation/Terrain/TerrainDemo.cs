@@ -26,7 +26,7 @@ public class TerrainDemo : MonoBehaviour
     void InputListener(string arg0){
         Debug.Log("Listened");
         GetComponent<TerrainGenerator>().setSeed(int.Parse(arg0));
-        Random.seed = int.Parse(arg0);
+        Random.InitState(int.Parse(arg0));
         generateNew();  
     }
 }

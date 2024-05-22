@@ -24,17 +24,19 @@ public class TerrainGenerator : MonoBehaviour
     public float mapMax;
     public float opAlpha;
 
+
+
     private Material source;
-    private int xlength,ylength;
+    protected int xlength,ylength;
     protected int seed;
-    private float max;
-    private Perlin p1,p2,p3,buildingp;
-    private Mesh _mesh;
-    private Vector3[] vertices;
-    private Color32[] colors;
-    private Vector2[] uvs;
-    private int[] triangles;
-    private Texture2D uTexture;
+    protected float max;
+    private Perlin p1,p2,p3;
+    protected Mesh _mesh;
+    protected Vector3[] vertices;
+    protected Color32[] colors;
+    protected Vector2[] uvs;
+    protected int[] triangles;
+    protected Texture2D uTexture;
 
     // Start is called before the first frame update
     void Start()
@@ -57,20 +59,19 @@ public class TerrainGenerator : MonoBehaviour
     }
 
 
-    void getSettings(TerrainSettings settings){
+    protected void getSettings(TerrainSettings settings){
         xlength = settings.xlength;
         ylength = settings.ylength;
         source = settings.sourceMaterial;
     }
 
-    void initNoises(){
+    protected void initNoises(){
         initPerlin1();
         initPerlin2();
         initPerlin3();
-        initBuildingPerlin();
     }
 
-    void initVariables(){
+    protected void initVariables(){
         _mesh = new Mesh{
             name = "Generated Mesh"
         };
@@ -130,7 +131,7 @@ public class TerrainGenerator : MonoBehaviour
     }
 #endregion
 
-    float GetNoiseValue(int option, int x, int y){
+    protected float GetNoiseValue(int option, int x, int y){
         float val = 0;
         switch(option){
             case 1:
@@ -141,9 +142,6 @@ public class TerrainGenerator : MonoBehaviour
                 break;
             case 3:
                 val = (float)p3.GetValue(x,0,y);
-                break;
-            case 4:
-                val = (float)buildingp.GetValue(x,0,y);
                 break;
             default:
                 val = (float)p1.GetValue(x,0,y) * (float)p2.GetValue(x,0,y) * opAlpha + (1f-opAlpha) * (float)p3.GetValue(x,0,y);
@@ -166,11 +164,7 @@ public class TerrainGenerator : MonoBehaviour
                 //changeColor(cube,ycoord,1.5f,1f,.5f);
             }
         }
-        CreateIndices(xlength,ylength);
-
-        AttachMesh();
-
-        AttachMaterial(source);
+        completeMesh();
 
         Debug.Log(max);
     }
@@ -180,6 +174,14 @@ public class TerrainGenerator : MonoBehaviour
     }
     public int getSeed(){
         return seed;
+    }
+
+    protected void completeMesh(){
+        CreateIndices(xlength,ylength);
+
+        AttachMesh();
+
+        AttachMaterial(source);
     }
 
 
@@ -209,18 +211,11 @@ public class TerrainGenerator : MonoBehaviour
         p3.Persistence = .5f;
         p3.Seed = this.seed;
     }
-    void initBuildingPerlin(){
-        buildingp = new Perlin();
-        buildingp.Frequency = .14f;
-        buildingp.Lacunarity = 2;
-        buildingp.OctaveCount = 3;
-        buildingp.Persistence = .3f;
-        buildingp.Seed = this.seed;
-    }
+
 
 #endregion
 
-    float Map(float min, float max, float omin, float omax, float value)
+    protected float Map(float min, float max, float omin, float omax, float value)
      {
          return Mathf.Lerp(min, max, Mathf.InverseLerp(omin, omax, value));
      }
@@ -228,5 +223,7 @@ public class TerrainGenerator : MonoBehaviour
      {
          return (f >= 0.0f ? (int)f : (int)f - 1);
      }
+
+
 
 }
