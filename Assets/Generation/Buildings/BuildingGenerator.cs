@@ -14,7 +14,8 @@ public static class BuildingGenerator
         Wing[] wongs = new Wing[wingNum];
         int sizeX = settings.Size.x;
         int sizeY = settings.Size.y;
-
+        //RectInt works as rectInt(xMin,yMin,Width,Height)
+        //ALL of this for dividing building in wings of EQUAL size
         for(int i = 0; i < wingNum; i++) {
             //Equally asigning wing space
             if(settings.wingStrategy != null){
@@ -23,6 +24,7 @@ public static class BuildingGenerator
                         sizeX/wingNum,sizeY),
                     settings.NumberofLevels);
             }else{
+                //XDXDXD
                 ((WingStrategy)ScriptableObject.CreateInstance<DefaultWingStrategy>()).GenerateWing(settings, 
                     new RectInt((int)((float)i/(float)wingNum*(float)sizeX),0,
                         sizeX/wingNum,sizeY),

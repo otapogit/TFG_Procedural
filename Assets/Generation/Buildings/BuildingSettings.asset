@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b8f8ab043dc0a64d84d63f2646f757c, type: 3}
   m_Name: BuildingSettings
   m_EditorClassIdentifier: 
-  buildingSize: {x: 7, y: 2}
-  NumberofLevels: 2
+  buildingSize: {x: 3, y: 2}
+  NumberofLevels: 5
   NumberofWings: 3
   wStrategy: {fileID: 11400000, guid: 4c4d478a89cc0c04f8a81723d2847626, type: 2}
   roofStrategy: {fileID: 11400000, guid: 53b49bbae9168804284a6fcab1478340, type: 2}
   levelStrategy: {fileID: 11400000, guid: 3883fc23f7f5a964f9600f319fab9146, type: 2}
-  wingStrategy: {fileID: 11400000, guid: 805094675c2e0ea4b899bdbc4262174c, type: 2}
+  wingStrategy: {fileID: 11400000, guid: b6dfd21efa3eb4d428305de731ffba35, type: 2}

@@ -8,7 +8,7 @@ public class DefaultWingStrategy : WingStrategy
     public override Wing GenerateWing(BuildingSettings settings, RectInt bounds, int numberLevels){
         return new Wing(
             bounds,
-           BuildingGenerator.GenerateLevels(settings, bounds, numberLevels),
+            BuildingGenerator.GenerateLevels(settings, bounds, numberLevels),
             settings.roofStrategy != null ? 
                 settings.roofStrategy.GenerateRoof(settings,bounds):
                 ((RoofStrategy)ScriptableObject.CreateInstance<DefaultRoofStrategy>()).GenerateRoof(settings,bounds)
