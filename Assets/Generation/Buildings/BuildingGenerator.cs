@@ -7,31 +7,38 @@ public static class BuildingGenerator
     public static Building Generate(BuildingSettings settings){
         return new Building(settings.Size.x,settings.Size.y,GenerateWings(settings));
     }
+
+
     static Wing[] GenerateWings(BuildingSettings settings){
-        Wing[] wongs = new Wing[settings.NumberofWings];
-        for(int i = 0; i < settings.NumberofWings; i++) {
+        int wingNum = settings.NumberofWings;
+        Wing[] wongs = new Wing[wingNum];
+        int sizeX = settings.Size.x;
+        int sizeY = settings.Size.y;
+
+        for(int i = 0; i < wingNum; i++) {
             //Equally asigning wing space
-            wongs[i] = GenerateWing(settings, 
-                new RectInt(i/settings.NumberofWings*settings.Size.x,i/settings.NumberofWings*settings.Size.y,
-                    (i+1)/settings.NumberofWings*settings.Size.x,(i+1)/settings.NumberofWings*settings.Size.y),
-                settings.NumberofLevels);
+            if(settings.wingStrategy != null){
+            wongs[i] = settings.wingStrategy.GenerateWing(settings, 
+                    new RectInt((int)((float)i/(float)wingNum*(float)sizeX),0,
+                        sizeX/wingNum,sizeY),
+                    settings.NumberofLevels);
+            }else{
+                ((WingStrategy)ScriptableObject.CreateInstance<DefaultWingStrategy>()).GenerateWing(settings, 
+                    new RectInt((int)((float)i/(float)wingNum*(float)sizeX),0,
+                        sizeX/wingNum,sizeY),
+                    settings.NumberofLevels);
+            }
         }
         return wongs;
     }
-    static Wing GenerateWing(BuildingSettings settings, RectInt bounds, int numberLevels){
-        return new Wing(
-            bounds,
-            GenerateLevels(settings, bounds, numberLevels),
-            settings.roofStrategy != null ? 
-                settings.roofStrategy.GenerateRoof(settings,bounds):
-                ((RoofStrategy)ScriptableObject.CreateInstance<DefaultRoofStrategy>()).GenerateRoof(settings,bounds)
-        );
-    }
+
+
 
     public static Floor GenerateFloor(){
         return new Floor();
     }
-    static Level[] GenerateLevels(BuildingSettings settings, RectInt bounds, int numberLevels){
+
+    public static Level[] GenerateLevels(BuildingSettings settings, RectInt bounds, int numberLevels){
         Level[] levs = new Level[numberLevels];
         for(int i = 1; i <= numberLevels; i++) {
             if(settings.levelStrategy != null) 
@@ -43,6 +50,16 @@ public static class BuildingGenerator
     }
 
     #region OLD
+
+    /*static Wing GenerateWing(BuildingSettings settings, RectInt bounds, int numberLevels){
+        return new Wing(
+            bounds,
+            GenerateLevels(settings, bounds, numberLevels),
+            settings.roofStrategy != null ? 
+                settings.roofStrategy.GenerateRoof(settings,bounds):
+                ((RoofStrategy)ScriptableObject.CreateInstance<DefaultRoofStrategy>()).GenerateRoof(settings,bounds)
+        );
+    }*/
     /*
     static Level GenerateLevel(BuildingSettings settings, RectInt bounds, int Level){
         return new Level(0, 

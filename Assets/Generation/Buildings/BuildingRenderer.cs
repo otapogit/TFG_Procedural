@@ -14,12 +14,13 @@ public class BuildingRenderer : MonoBehaviour
      float intervalRoof = .8f;
      float intervalVertical = .33f;
 
-    public void Render(Building bldg)
+    public Transform Render(Building bldg)
     {
         bldgFolder = new GameObject("Building").transform;
         foreach (Wing wing in bldg.Wings) {
             RenderWing(wing);
         }
+        return bldgFolder;
     }
 
     private void RenderWing(Wing wing)
@@ -93,7 +94,7 @@ public class BuildingRenderer : MonoBehaviour
                 new Vector3(
                     x * +intervalRoof,
                     level * intervalVertical + 0.01f,
-                    -intervalWalls
+                    y * +intervalRoof -intervalWalls
                     )
                 ),
             Quaternion.Euler(0, 0, 0));
@@ -136,7 +137,7 @@ public class BuildingRenderer : MonoBehaviour
             wall,
             levelFolder.TransformPoint(
                 new Vector3(
-                    -intervalWalls,
+                    x * +intervalRoof-intervalWalls,
                     level * intervalVertical + 0.01f,
                     y * +intervalRoof
                     )

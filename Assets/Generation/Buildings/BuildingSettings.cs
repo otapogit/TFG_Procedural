@@ -10,7 +10,7 @@ public class BuildingSettings : ScriptableObject {
     public WallStrategy wStrategy;
     public RoofStrategy roofStrategy;
     public LevelStrategy levelStrategy;
-
+    public WingStrategy wingStrategy;
 
 }
 
