@@ -42,6 +42,13 @@ public class BuildingTerrainGenerator : TerrainGenerator
         }
     }
 
+    public void generateNew(TerrainSettings sett){
+        getSettings(sett);
+        initVariables();
+        initNoises();
+        GenerateTerrain((int)SelectedOption);
+    }
+
     public void generateNew(TerrainSettings sett, BuildingSettings settings){
                 
         getSettings(sett);
@@ -63,6 +70,25 @@ public class BuildingTerrainGenerator : TerrainGenerator
         }
     }
 
+    protected void GenerateTerrain(int option){
+        _mesh.Clear();
+        for(int i = 0; i < xlength; i++){
+            for(int j = 0; j<ylength; j++){
+                float ycoord = GetNoiseValue(option,i,j);
+                //GameObject cube = Instantiate(basic,new Vector3(i,ycoord,j),Quaternion.identity);
+                float height = Map(0,mapMax,-1,1,ycoord);
+                vertices[xlength*i+j] = new Vector3(i,height,j);
+                uvs[xlength*i+j] = new Vector2(i / (float)xlength, j / (float)ylength);
+                colors[xlength*i+j] = Color32.Lerp(Color.black, Color.green, ycoord);
+                //changeColor(cube,ycoord,1.5f,1f,.5f);
+            }
+        }
+        completeMesh();
+
+        Debug.Log(max);
+    }
+
+
 #region buildings
     void GenerateTerrainBuildings(BuildingSettings settings){
         _mesh.Clear();
@@ -71,7 +97,6 @@ public class BuildingTerrainGenerator : TerrainGenerator
         Building b; 
         Transform t;
         List<int> tempList;
-        int outTemp;
         for(int i = 0; i < xlength; i++){
             for(int j = 0; j<ylength; j++){
                 float ycoord = GetNoiseValue(0,i,j);
@@ -106,8 +131,6 @@ public class BuildingTerrainGenerator : TerrainGenerator
             }
         }
         completeMesh();
-
-
     }
 #endregion
 }

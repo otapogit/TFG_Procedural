@@ -36,7 +36,6 @@ public class TerrainGenerator : MonoBehaviour
     protected Color32[] colors;
     protected Vector2[] uvs;
     protected int[] triangles;
-    protected Texture2D uTexture;
 
     // Start is called before the first frame update
     void Start()
@@ -150,7 +149,7 @@ public class TerrainGenerator : MonoBehaviour
         return val;
     }
 
-    void GenerateTerrain(int option){
+    protected void GenerateTerrain(int option){
         _mesh.Clear();
         for(int i = 0; i < xlength; i++){
             for(int j = 0; j<ylength; j++){
