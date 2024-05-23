@@ -558,20 +558,50 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4187306941119453790, guid: 515c054c29494d546b6316d46fd1caf7,
+        type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4372246304590066000, guid: 515c054c29494d546b6316d46fd1caf7,
         type: 3}
       propertyPath: m_Name
       value: BuildingTerrainGenerator
+      objectReference: {fileID: 0}
+    - target: {fileID: 5044140725439221903, guid: 515c054c29494d546b6316d46fd1caf7,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -295
       objectReference: {fileID: 0}
     - target: {fileID: 5458532707083250124, guid: 515c054c29494d546b6316d46fd1caf7,
         type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5524938426446273899, guid: 515c054c29494d546b6316d46fd1caf7,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -291.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6721375606160549480, guid: 515c054c29494d546b6316d46fd1caf7,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -294
+      objectReference: {fileID: 0}
+    - target: {fileID: 6902414933218298101, guid: 515c054c29494d546b6316d46fd1caf7,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -272.4
+      objectReference: {fileID: 0}
     - target: {fileID: 8345963061971118492, guid: 515c054c29494d546b6316d46fd1caf7,
         type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9092305733427307796, guid: 515c054c29494d546b6316d46fd1caf7,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -291.8
       objectReference: {fileID: 0}
     - target: {fileID: 9182018959824949371, guid: 515c054c29494d546b6316d46fd1caf7,
         type: 3}
