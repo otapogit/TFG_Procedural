@@ -724,7 +724,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 2150773298
   m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 0.5}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -737,7 +737,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1032,7 +1032,7 @@ MonoBehaviour:
   m_CaretColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   m_CustomCaretColor: 0
   m_SelectionColor: {r: 0.65882355, g: 0.80784315, b: 1, a: 0.7529412}
-  m_Text: Enter Seed
+  m_Text: 1
   m_CaretBlinkRate: 0.85
   m_CaretWidth: 1
   m_ReadOnly: 0
@@ -1324,7 +1324,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Enter Seed\u200B"
+  m_text: "1\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1440,7 +1440,7 @@ MonoBehaviour:
   mapMax: 20
   opAlpha: 0.5
   b_settings: {fileID: 11400000, guid: b60a380b67e703f499b5f501077d6324, type: 2}
-  cutoffBuilding: 0.9
+  cutoffBuilding: 0.75
 --- !u!114 &1830670152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1462,10 +1462,6 @@ MonoBehaviour:
   - {fileID: 4477567749286086, guid: 258e5c9d39cbb8d4397633bd69d5410c, type: 3}
   - {fileID: 4380008119590040, guid: aa8fe0e52de77b04a9024bc65ee68e6b, type: 3}
   - {fileID: 4012017565892424, guid: c0e69e27cfd3d6e41b5c864221e11530, type: 3}
-  - {fileID: 4145092316542828, guid: 449c4059d8f4bf849a4b404614377647, type: 3}
-  - {fileID: 4300806633890268, guid: b3ac32377b55790499ee46dce188cbb7, type: 3}
-  - {fileID: 4394509095397554, guid: 9a17986a12df1db4d85d4fa913a2a548, type: 3}
-  - {fileID: 4934147355100756, guid: c4914e02ef3b32a44b41b38721f298da, type: 3}
   roofPrefab:
   - {fileID: 4045607981130256, guid: e07ea6dd1bc87e34abedcc6dd1a69feb, type: 3}
   - {fileID: 4877676369748484, guid: b9a98641398cc11419faf5295e00fb93, type: 3}

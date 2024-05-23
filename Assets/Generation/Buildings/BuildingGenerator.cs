@@ -5,7 +5,10 @@ using UnityEngine;
 public static class BuildingGenerator
 {
     public static Building Generate(BuildingSettings settings){
-        return new Building(settings.Size.x,settings.Size.y,GenerateWings(settings));
+        return new Building(settings.Size.x,settings.Size.y,
+        settings.wingStrategy != null ? 
+                settings.wingStrategy.GenerateWings(settings):
+                ((WingStrategy)ScriptableObject.CreateInstance<DefaultWingStrategy>()).GenerateWings(settings));
     }
 
 

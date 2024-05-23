@@ -25,8 +25,11 @@ public class CompleteDemo : MonoBehaviour
 
     void InputListener(string arg0){
         Debug.Log("Listened");
+        try{
         GetComponent<BuildingTerrainGenerator>().setSeed(int.Parse(arg0));
         Random.InitState(int.Parse(arg0));
-        generateNew();  
+        generateNew();
+        }catch{
+        }  
     }
 }

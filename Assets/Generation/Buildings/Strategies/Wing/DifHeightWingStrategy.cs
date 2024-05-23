@@ -26,4 +26,22 @@ public class DifHeightWingStrategy : WingStrategy
         }
         return levs;
     }
+    public override Wing[] GenerateWings(BuildingSettings settings){
+        int wingNum = settings.NumberofWings;
+        Wing[] wongs = new Wing[wingNum];
+        int sizeX = settings.Size.x;
+        int sizeY ;
+        //RectInt works as rectInt(xMin,yMin,Width,Height)
+        //ALL of this for dividing building in wings of EQUAL size
+        for(int i = 0; i < wingNum; i++) {
+            //Different lengths of wings because i can
+            sizeY = Random.Range(1,settings.Size.y+1);
+            //Equally asigning wing space
+            wongs[i] = GenerateWing(settings, 
+                    new RectInt((int)((float)i/(float)wingNum*(float)sizeX),0,
+                        sizeX/wingNum,sizeY),
+                    settings.NumberofLevels);
+        }
+        return wongs;
+    }
 }
