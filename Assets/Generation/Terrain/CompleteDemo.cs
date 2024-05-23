@@ -12,29 +12,48 @@ public class CompleteDemo : MonoBehaviour
     [SerializeField] TMP_InputField inputSeed;
     [SerializeField] TMP_Dropdown dropDown;
     [SerializeField] Toggle bldToggle;
+    [SerializeField] Button generateButton;
+    [SerializeField] Slider alphaSlider;
+    [SerializeField] Slider cutoffSlider;
+    [SerializeField] TMP_Text alphaNum;
+    [SerializeField] TMP_Text cutoffNum;
+
+    private int seed;
+
+
     // Start is called before the first frame update
     private void Awake() {
-        GetComponent<BuildingTerrainGenerator>().SelectedOption = (TerrainGenerator.TerrainType) 4;
+        GetComponent<BuildingTerrainGenerator>().SelectedOption = (TerrainGenerator.TerrainType) 0;
         GetComponent<BuildingTerrainGenerator>().t_settings = t_settings;
         if(inputSeed != null)
             inputSeed.onEndEdit.AddListener(InputListener);
         if(dropDown != null)
             dropDown.onValueChanged.AddListener(ChangedOption);
+        if(generateButton != null)
+            generateButton.onClick.AddListener(generateNew);
     }
 
+    void Update()
+    {
+        GetComponent<BuildingTerrainGenerator>().cutoffBuilding = cutoffSlider.value;
+        GetComponent<BuildingTerrainGenerator>().opAlpha = alphaSlider.value;
+        alphaNum.text = ((int)(alphaSlider.value*100f)/100f).ToString();
+        cutoffNum.text = ((int)(cutoffSlider.value*100f)/100f).ToString();
+    }
 
     void generateNew(){
-        GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
-        /*
+        //GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
+        Random.InitState(seed);
         try{
-            if(bldToggle.isOn)
-
+            if(bldToggle.isOn){
+                GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
+            }
             else
                 GetComponent<BuildingTerrainGenerator>().generateNew(t_settings);
 
         }catch{
            GetComponent<BuildingTerrainGenerator>().generateNew(t_settings); 
-        }*/
+        }
     }
 
     void ChangedOption(int val){
@@ -42,11 +61,10 @@ public class CompleteDemo : MonoBehaviour
     }
 
     void InputListener(string arg0){
-        Debug.Log("Listened");
         try{
-        GetComponent<BuildingTerrainGenerator>().setSeed(int.Parse(arg0));
-        Random.InitState(int.Parse(arg0));
-        generateNew();
+            seed = int.Parse(arg0);
+            GetComponent<BuildingTerrainGenerator>().setSeed(int.Parse(arg0));
+            Random.InitState(int.Parse(arg0));
         }catch{
         }  
     }

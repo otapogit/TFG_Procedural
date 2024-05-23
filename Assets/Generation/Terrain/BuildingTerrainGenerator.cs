@@ -9,10 +9,10 @@ public class BuildingTerrainGenerator : TerrainGenerator
 {
 
     public BuildingSettings b_settings;
-    [SerializeField] float cutoffBuilding;
+    public float cutoffBuilding;
     private Perlin buildingp;
-    [SerializeField] List<Transform> bList;
-    Dictionary<int,List<int>> occupiedPos;
+    private List<Transform> bList;
+    private Dictionary<int,List<int>> occupiedPos;
 
     void Awake(){
         bList = new List<Transform>();
@@ -57,9 +57,8 @@ public class BuildingTerrainGenerator : TerrainGenerator
     }
 
     void destroyBuildings(){
-        for(int i = 0; i < bList.Count; i++) {
-            Destroy(bList[0].gameObject);
-            bList.RemoveAt(0);
+        foreach(Transform build in bList){
+            Destroy(build.gameObject);
         }
         bList = new List<Transform>();
         occupiedPos = new Dictionary<int,List<int>>();
@@ -69,22 +68,18 @@ public class BuildingTerrainGenerator : TerrainGenerator
     }
 
     protected void GenerateTerrain(int option){
-        _mesh.Clear();
         destroyBuildings();
+        _mesh.Clear();
         for(int i = 0; i < xlength; i++){
             for(int j = 0; j<ylength; j++){
                 float ycoord = GetNoiseValue(option,i,j);
-                //GameObject cube = Instantiate(basic,new Vector3(i,ycoord,j),Quaternion.identity);
                 float height = Map(0,mapMax,-1,1,ycoord);
                 vertices[xlength*i+j] = new Vector3(i,height,j);
                 uvs[xlength*i+j] = new Vector2(i / (float)xlength, j / (float)ylength);
                 colors[xlength*i+j] = Color32.Lerp(Color.black, Color.green, ycoord);
-                //changeColor(cube,ycoord,1.5f,1f,.5f);
             }
         }
         completeMesh();
-
-        Debug.Log(max);
     }
 
 
