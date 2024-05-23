@@ -11,6 +11,7 @@ public class CompleteDemo : MonoBehaviour
     public TerrainSettings t_settings;
     [SerializeField] TMP_InputField inputSeed;
     [SerializeField] TMP_Dropdown dropDown;
+    [SerializeField] Toggle bldToggle;
     // Start is called before the first frame update
     private void Awake() {
         GetComponent<BuildingTerrainGenerator>().SelectedOption = (TerrainGenerator.TerrainType) 4;
@@ -23,8 +24,17 @@ public class CompleteDemo : MonoBehaviour
 
 
     void generateNew(){
-        GetComponent<BuildingTerrainGenerator>().generateNew(t_settings);
-        //GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
+        GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
+        /*
+        try{
+            if(bldToggle.isOn)
+
+            else
+                GetComponent<BuildingTerrainGenerator>().generateNew(t_settings);
+
+        }catch{
+           GetComponent<BuildingTerrainGenerator>().generateNew(t_settings); 
+        }*/
     }
 
     void ChangedOption(int val){

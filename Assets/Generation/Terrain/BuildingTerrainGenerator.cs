@@ -11,13 +11,11 @@ public class BuildingTerrainGenerator : TerrainGenerator
     public BuildingSettings b_settings;
     [SerializeField] float cutoffBuilding;
     private Perlin buildingp;
-    List<Transform> bList;
+    [SerializeField] List<Transform> bList;
     Dictionary<int,List<int>> occupiedPos;
-    private Transform buildFolder;
 
     void Awake(){
         bList = new List<Transform>();
-        Transform buildFolder = new GameObject("Buildings").transform;
     }
 
     void initNoises(){
@@ -72,6 +70,7 @@ public class BuildingTerrainGenerator : TerrainGenerator
 
     protected void GenerateTerrain(int option){
         _mesh.Clear();
+        destroyBuildings();
         for(int i = 0; i < xlength; i++){
             for(int j = 0; j<ylength; j++){
                 float ycoord = GetNoiseValue(option,i,j);
@@ -111,7 +110,6 @@ public class BuildingTerrainGenerator : TerrainGenerator
                 if(build > cutoffBuilding && !tempList.Contains(j)){
                     b = BuildingGenerator.Generate(settings);
                     t = GetComponent<BuildingRenderer>().Render(b);
-                    t.parent = buildFolder;
                     // 0,84/1 = 1/x -> x = 1,19
                     t.localScale = new Vector3(1.19f,1.19f,1.19f);
                     t.position = new Vector3(i,height-.05f,j);
