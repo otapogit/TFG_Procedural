@@ -15,4 +15,4 @@ MonoBehaviour:
   xlength: 200
   ylength: 200
   seed: 69420
-  sourceMaterial: {fileID: 2100000, guid: ab7fa18c25ecc694a806aebfcaca3147, type: 2}
+  sourceMaterial: {fileID: 2100000, guid: 98007f5b807ecc54f9bc992991f5e356, type: 2}
