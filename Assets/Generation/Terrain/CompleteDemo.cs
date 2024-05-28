@@ -45,7 +45,7 @@ public class CompleteDemo : MonoBehaviour
         //GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
         Random.InitState(seed);
         try{
-            if(bldToggle.isOn){
+            if(bldToggle.isOn && GetComponent<BuildingTerrainGenerator>().SelectedOption == (TerrainGenerator.TerrainType) 0){
                 GetComponent<BuildingTerrainGenerator>().generateNew(t_settings,bldSettings); 
             }
             else

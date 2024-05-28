@@ -38,9 +38,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Vector1_04db18677079417e99b7f95a422950d3: 0.231
-    - Vector1_0c1eff59554148a2892c7222f9ef6edb: 0.261
-    - Vector1_63a0afd297734dc9998b9b19bd747613: 5.05
+    - Vector1_04db18677079417e99b7f95a422950d3: 0.105
+    - Vector1_0c1eff59554148a2892c7222f9ef6edb: 0.168
+    - Vector1_63a0afd297734dc9998b9b19bd747613: 6.38
     - Vector1_6e12275293314cb7a52c177f83f8f9aa: 7
     - _QueueControl: 0
     - _QueueOffset: 0

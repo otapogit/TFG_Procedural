@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b8f8ab043dc0a64d84d63f2646f757c, type: 3}
   m_Name: BuildingSettings
   m_EditorClassIdentifier: 
-  buildingSize: {x: 4, y: 2}
+  buildingSize: {x: 2, y: 2}
   NumberofLevels: 3
   NumberofWings: 2
   wStrategy: {fileID: 11400000, guid: 4c4d478a89cc0c04f8a81723d2847626, type: 2}

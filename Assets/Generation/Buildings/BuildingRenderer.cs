@@ -10,9 +10,9 @@ public class BuildingRenderer : MonoBehaviour
     public Transform[] roofPrefab;
     Transform bldgFolder;
 
-     float intervalWalls = .42f;
-     float intervalRoof = .8f;
-     float intervalVertical = .33f;
+    public float intervalWalls = .42f;
+    public float intervalRoof = .8f;
+    public float intervalVertical = .33f;
 
     public Transform Render(Building bldg)
     {
