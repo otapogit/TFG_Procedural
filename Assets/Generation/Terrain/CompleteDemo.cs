@@ -35,8 +35,8 @@ public class CompleteDemo : MonoBehaviour
 
     void Update()
     {
-        GetComponent<BuildingTerrainGenerator>().cutoffBuilding = cutoffSlider.value;
-        GetComponent<BuildingTerrainGenerator>().opAlpha = alphaSlider.value;
+        GetComponent<BuildingTerrainGenerator>().cutoffBuilding = ((int)(cutoffSlider.value*100f)/100f);
+        GetComponent<BuildingTerrainGenerator>().opAlpha = ((int)(alphaSlider.value*100f)/100f);
         alphaNum.text = ((int)(alphaSlider.value*100f)/100f).ToString();
         cutoffNum.text = ((int)(cutoffSlider.value*100f)/100f).ToString();
     }

@@ -102,15 +102,27 @@ public class BuildingTerrainGenerator : TerrainGenerator
                 float build = GetNoiseValue(4,i,j);
                 occupiedPos.TryGetValue(i,out tempList);
 
-                if(build > cutoffBuilding && !tempList.Contains(j)){
+                if(build > cutoffBuilding && !tempList.Contains(j) && !(height > mapMax/1.75f)){
                     b = BuildingGenerator.Generate(settings);
                     t = GetComponent<BuildingRenderer>().Render(b);
                     // 0,84/1 = 1/x -> x = 1,19
                     t.localScale = new Vector3(1.19f,1.19f,1.19f);
-                    t.position = new Vector3(i,height-.05f,j);
+                    
                     //For deleting
                     bList.Add(t);
 
+                    float cumm = 0;
+                    float many = 0;
+                    //getting median height
+                    for(int bsizeX = 0; bsizeX < settings.Size.x; bsizeX++) {
+                        for(int bsizeY = 0; bsizeY < settings.Size.y; bsizeY++){
+                            float ycoord2 = GetNoiseValue(0,i+ bsizeX,j + bsizeY);
+                            float height2 = Map(0,mapMax,-1,1,ycoord2);
+                            cumm += height2;
+                            many++;
+                        }
+                    }
+                    t.position = new Vector3(i,cumm/many - .05f,j);
 
                     for(int bsizeX = 0; bsizeX < settings.Size.x; bsizeX++) {
                         if(i + bsizeX >= xlength) break;
@@ -119,6 +131,7 @@ public class BuildingTerrainGenerator : TerrainGenerator
                             tempList.Add(j + bsizeY);
                         }
                     }
+
                 }
 
             }
