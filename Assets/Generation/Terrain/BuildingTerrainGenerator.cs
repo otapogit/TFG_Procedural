@@ -111,6 +111,7 @@ public class BuildingTerrainGenerator : TerrainGenerator
                     //For deleting
                     bList.Add(t);
 
+                    /*
                     float cumm = 0;
                     float many = 0;
                     //getting median height
@@ -123,6 +124,16 @@ public class BuildingTerrainGenerator : TerrainGenerator
                         }
                     }
                     t.position = new Vector3(i,cumm/many - .05f,j);
+                    */
+                    float min = float.MaxValue;
+                    for(int bsizeX = 0; bsizeX < settings.Size.x; bsizeX++) {
+                        for(int bsizeY = 0; bsizeY < settings.Size.y; bsizeY++){
+                            float ycoord2 = GetNoiseValue(0,i+ bsizeX,j + bsizeY);
+                            float height2 = Map(0,mapMax,-1,1,ycoord2);
+                            min = Mathf.Min(height2,min);
+                        }
+                    }
+                    t.position = new Vector3(i,min - .3f,j);
 
                     for(int bsizeX = 0; bsizeX < settings.Size.x; bsizeX++) {
                         if(i + bsizeX >= xlength) break;
