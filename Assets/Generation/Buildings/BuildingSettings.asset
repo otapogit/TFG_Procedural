@@ -15,7 +15,7 @@ MonoBehaviour:
   buildingSize: {x: 2, y: 2}
   NumberofLevels: 3
   NumberofWings: 2
-  wStrategy: {fileID: 11400000, guid: 4c4d478a89cc0c04f8a81723d2847626, type: 2}
-  roofStrategy: {fileID: 11400000, guid: 53b49bbae9168804284a6fcab1478340, type: 2}
+  wStrategy: {fileID: 11400000, guid: d4d48a2dc69521340a15415c50e804e7, type: 2}
+  roofStrategy: {fileID: 11400000, guid: 67c5de26eb4d18041bdad9bf7eed6055, type: 2}
   levelStrategy: {fileID: 11400000, guid: 3883fc23f7f5a964f9600f319fab9146, type: 2}
   wingStrategy: {fileID: 11400000, guid: b6dfd21efa3eb4d428305de731ffba35, type: 2}

@@ -12,7 +12,7 @@ public class BuildingDemo : MonoBehaviour
         Building s = BuildingGenerator.Generate(settings);
         Transform t = GetComponent<BuildingRenderer>().Render(s);
         //t.position =  new Vector3(10,10,10);
-        //Debug.Log(s);
+        Debug.Log(s);
     }
 
 }

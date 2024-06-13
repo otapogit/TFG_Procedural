@@ -6,10 +6,10 @@ public enum Wall
 {
     long1,
     long2,
-    longd,
+    longww,
     longw,
     longdw,
-    longww,
+    longd,
     short1,
     short2,
     shortd,

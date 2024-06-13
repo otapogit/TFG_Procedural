@@ -131,7 +131,7 @@ public class Test : MonoBehaviour
                 //Debug.Log(p1.GetValue(i,0,j));
                 float ycoord = GetNoiseValue(3,i,j);
                 //GameObject cube = Instantiate(basic,new Vector3(i,ycoord,j),Quaternion.identity);
-                float height = Map(0,4,-1,1,ycoord);
+                float height = Map(0,15,-1,1,ycoord);
                 vertices[xlength*i+j] = new Vector3(i,height,j);
                 uvs[xlength*i+j] = new Vector2(i / (float)xlength, j / (float)ylength);
                 colors[xlength*i+j] = Color32.Lerp(Color.black, Color.green, ycoord);
@@ -185,7 +185,7 @@ public class Test : MonoBehaviour
                 float ycoord = (ycoord1 + ycoord2) /2f; 
 
                 //Fastfloor use for minecraft
-                float height = Map(0,50,-1,1,ycoord);
+                float height = Map(0,20,-1,1,ycoord);
 
                 GameObject cube = Instantiate(basic,new Vector3(i,height,j),Quaternion.identity);
                 cube.transform.parent = parent.transform;
