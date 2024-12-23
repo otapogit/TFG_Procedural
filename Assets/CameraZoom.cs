@@ -16,10 +16,11 @@ public class CameraZoom : MonoBehaviour
     void Update()
     {
         if(Input.mouseScrollDelta.y == 0) return;
-        ogPosition = this.gameObject.transform.position;
+        
         zoomLevel += Input.mouseScrollDelta.y * sensitivity;
         zoomLevel = Mathf.Clamp(zoomLevel, 0, maxZoom);
-        if(zoomLevel >= maxZoom) return;
+        if(zoomLevel >= maxZoom || zoomLevel == 0) return;
+        ogPosition = this.gameObject.transform.position;
         transform.position = ogPosition + (transform.forward * Input.mouseScrollDelta.y * sensitivity);
     }
 }

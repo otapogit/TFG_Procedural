@@ -14,9 +14,13 @@ public class BuildingRenderer : MonoBehaviour
     public float intervalRoof = .8f;
     public float intervalVertical = .33f;
 
+    public Color[] colorings;
+    private Color owncolor;
+
     public Transform Render(Building bldg)
     {
         bldgFolder = new GameObject("Building").transform;
+        owncolor = colorings[UnityEngine.Random.Range(0,colorings.Length)];
         foreach (Wing wing in bldg.Wings) {
             RenderWing(wing);
         }
@@ -84,6 +88,7 @@ public class BuildingRenderer : MonoBehaviour
     {
         Transform f = Instantiate(floorPrefab, levelFolder.TransformPoint(new Vector3(x * +intervalRoof, 0f + level * intervalVertical, y * +intervalRoof)), Quaternion.identity);
         f.SetParent(levelFolder);
+        
     }
 
     private void PlaceSouthWall(int x, int y, int level, Transform levelFolder, Transform wall)
@@ -98,6 +103,7 @@ public class BuildingRenderer : MonoBehaviour
                     )
                 ),
             Quaternion.Euler(0, 0, 0));
+        w.GetComponent<MeshRenderer>().material.color = owncolor;
         w.SetParent(levelFolder);
     }
 
@@ -113,6 +119,7 @@ public class BuildingRenderer : MonoBehaviour
                     )
                 ),
             Quaternion.Euler(0, 90, 0));
+        w.GetComponent<MeshRenderer>().material.color = owncolor;
         w.SetParent(levelFolder);
     }
 
@@ -128,6 +135,7 @@ public class BuildingRenderer : MonoBehaviour
                     )
                 ),
             Quaternion.Euler(0, 0, 0));
+        w.GetComponent<MeshRenderer>().material.color = owncolor;
         w.SetParent(levelFolder);
     }
 
@@ -143,6 +151,7 @@ public class BuildingRenderer : MonoBehaviour
                     )
                 ),
             Quaternion.Euler(0, 90, 0));
+        w.GetComponent<MeshRenderer>().material.color = owncolor;
         w.SetParent(levelFolder);
     }
 
@@ -171,6 +180,7 @@ public class BuildingRenderer : MonoBehaviour
                 ),
             Quaternion.Euler(0f,rotationOffset[UnityEngine.Random.Range(0,4)], 0f)
             );
+        r.GetComponent<MeshRenderer>().material.color = owncolor;
         r.SetParent(wingFolder);
     }
 

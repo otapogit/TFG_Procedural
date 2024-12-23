@@ -102,11 +102,11 @@ public class BuildingTerrainGenerator : TerrainGenerator
                 float build = GetNoiseValue(4,i,j);
                 occupiedPos.TryGetValue(i,out tempList);
 
-                if(build > cutoffBuilding && !tempList.Contains(j) && !(height > mapMax/1.75f)){
+                if(build > cutoffBuilding && !tempList.Contains(j) && !(height > mapMax/1.75f) && height > 8.25f){
                     b = BuildingGenerator.Generate(settings);
                     t = GetComponent<BuildingRenderer>().Render(b);
                     // 0,84/1 = 1/x -> x = 1,19
-                    t.localScale = new Vector3(1.19f,1.19f,1.19f);
+                    t.localScale = new Vector3(1f,1.19f,1f);
                     
                     //For deleting
                     bList.Add(t);
