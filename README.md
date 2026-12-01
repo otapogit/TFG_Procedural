@@ -26,4 +26,4 @@ The project is organized into modular components within Unity:
 
 https://github.com/otapogit/TFG_Procedural/raw/main/demo_video.mp4
 
-* **Bachelor's Thesis:** [Read the full thesis document (Spanish)]((https://github.com/otapogit/TFG_Procedural/blob/main/Thesis_carlos_turro.pdf))
+* **Bachelor's Thesis:** [Read the full thesis document (Spanish)](https://github.com/otapogit/TFG_Procedural/blob/main/Thesis_carlos_turro.pdf)
